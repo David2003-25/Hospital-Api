@@ -23,7 +23,10 @@ public class PacienteService implements PacienteServiceImplement{
     }
 
     @Override
-    public void actualizarPaciente(Paciente paciente) {
+    public void actualizarPaciente(Paciente paciente, Paciente actualizacion) {
+        if (actualizacion.getNombre() != null) paciente.setNombre(actualizacion.getNombre());
+        if (actualizacion.getPrioridad() != null) paciente.setPrioridad(actualizacion.getPrioridad());
+        if (actualizacion.getEdad() != null) paciente.setEdad(actualizacion.getEdad());
         this.pacienteRepository.save(paciente);
     }
 
